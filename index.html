@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halal E-Number Reference — 672 Food Additives Analysed | HalalLens</title>
+<meta name="description" content="Free searchable reference of 672 European food additive E-numbers with halal status analysis (halal, mushbooh, haram). Per-ingredient analysis, not a ruling. By HalalLens.">
+<link rel="canonical" href="https://halallens-no.github.io/halal-e-number-reference/">
+<meta property="og:title" content="Halal E-Number Reference — 672 Food Additives Analysed">
+<meta property="og:description" content="Free searchable halal status reference for 672 E-numbers. Per-ingredient analysis, not a ruling.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://halallens-no.github.io/halal-e-number-reference/">
+<meta property="og:image" content="https://halallens.no/static/images/blog/e-nummern-candy.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Halal E-Number Reference",
+  "description": "Halal status analysis of 672 European food additive E-numbers (halal, mushbooh, haram). Per-ingredient analysis, not a religious ruling.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {"@type": "Organization", "name": "HalalLens", "url": "https://halallens.no"},
+  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+    "contentUrl": "https://huggingface.co/datasets/halallens-no/e-number-halal-status/resolve/main/e_number_halal_status.csv"}],
+  "isBasedOn": "https://huggingface.co/datasets/halallens-no/e-number-halal-status"
+}
+</script>
+<style>
+:root{--g:#059669;--gd:#047857;--bg:#f8fafc;--ink:#1f2937;--mut:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(135deg,var(--g),#0d9488);color:#fff;padding:40px 20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h1{margin:0 0 8px;font-size:1.9rem}
+header p{margin:0;opacity:.95;max-width:60ch}
+.cta{background:#fff;color:var(--gd);border-radius:12px;padding:18px 22px;margin:22px 0 0;display:inline-block;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.cta a{color:var(--gd);font-weight:700}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;margin:22px 0;color:#92400e;font-size:.95rem}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+input,select{padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:1rem}
+input{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th{background:var(--g);color:#fff;text-align:left;padding:10px 12px;font-size:.85rem}
+td{padding:10px 12px;border-top:1px solid #eef2f7;vertical-align:top;font-size:.92rem}
+.badge{padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.HALAL{background:#dcfce7;color:#166534}.MUSHBOOH{background:#fef9c3;color:#854d0e}.HARAM{background:#fee2e2;color:#991b1b}
+.code{font-weight:700;color:var(--gd)}
+.src{color:var(--g);text-decoration:none}.src:hover{text-decoration:underline}
+.count{color:var(--mut);font-size:.9rem;margin:6px 0 14px}
+footer{padding:30px 20px;color:var(--mut);font-size:.9rem}
+footer a{color:var(--gd)}
+@media(max-width:640px){.hideSm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Halal E-Number Reference</h1>
+    <p>A free, searchable analysis of <strong>672 European food additive codes</strong> — which are halal, which are doubtful (mushbooh), and which are haram, with the reason for each.</p>
+    <div class="cta">
+      🔍 Need to check a whole label? Use the free <a href="https://app.halallens.no">HalalLens halal scanner</a> — a no-install <a href="https://app.halallens.no">halal app</a> that runs in your browser, highlights the haram and mushbooh ingredients, and leaves the final call to you.
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note"><strong>This is an analysis aid, not a religious ruling.</strong> It flags which additives to scrutinise and why; it does not declare any finished product halal or haram. Doubtful (mushbooh) means the status depends on the source — verify the specific product. For rulings, consult a qualified scholar.</div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by code (E471) or name (lecithin, carrageenan)…" aria-label="Search E-numbers">
+    <select id="st" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="HALAL">Halal</option>
+      <option value="MUSHBOOH">Mushbooh (doubtful)</option>
+      <option value="HARAM">Haram</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+
+  <table>
+    <thead><tr><th>Code</th><th>Name</th><th class="hideSm">Type</th><th>Status</th><th class="hideSm">Why</th><th>Source</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<footer class="wrap">
+  <p>Data: <a href="https://huggingface.co/datasets/halallens-no/e-number-halal-status">E-Number Halal Status dataset</a> (CC BY 4.0) by <a href="https://halallens.no">HalalLens</a>. Each status links to its source-cited entry. Full-label checking and 14-language support are available in the free <a href="https://app.halallens.no">halal scanner</a>.</p>
+</footer>
+
+<script>
+let DATA=[];
+const rowsEl=document.getElementById('rows'),qEl=document.getElementById('q'),stEl=document.getElementById('st'),countEl=document.getElementById('count');
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+  const q=qEl.value.trim().toLowerCase(),st=stEl.value;
+  const out=DATA.filter(r=>(!st||r.halal_status===st)&&(!q||r.e_code.toLowerCase().includes(q)||(r.common_name||'').toLowerCase().includes(q)));
+  countEl.textContent=out.length+' of '+DATA.length+' additives';
+  rowsEl.innerHTML=out.slice(0,1200).map(r=>{
+    const ST=['HALAL','MUSHBOOH','HARAM'].includes(r.halal_status)?r.halal_status:'MUSHBOOH';
+    return `<tr>
+    <td class="code">${esc(r.e_code)}</td>
+    <td>${esc(r.common_name||'—')}</td>
+    <td class="hideSm">${esc(r.function)}</td>
+    <td><span class="badge ${ST}">${ST}</span></td>
+    <td class="hideSm">${esc((r.concern_tag||'').replace(/_/g,' '))}</td>
+    <td><a class="src" href="${esc(r.source_url)}" title="Source-cited entry">view</a></td>
+  </tr>`;
+  }).join('');
+}
+qEl.addEventListener('input',render);stEl.addEventListener('change',render);
+fetch('./data.json').then(r=>r.json()).then(d=>{DATA=d;render();}).catch(()=>{countEl.textContent='Could not load data.';});
+</script>
+</body>
+</html>

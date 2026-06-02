@@ -1,0 +1,14 @@
+This repository contains two kinds of material under two licenses:
+
+1. DATA (data.json and the dataset it represents)
+   Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+   https://creativecommons.org/licenses/by/4.0/
+   You may share and adapt it, including commercially, provided you credit
+   "HalalLens" with a link to https://halallens.no.
+
+2. CODE (index.html and any page code)
+   MIT License. Copyright (c) 2026 HalalLens.
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software to deal in it without restriction, including the rights to
+   use, copy, modify, merge, publish, and distribute, subject to including this
+   notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
